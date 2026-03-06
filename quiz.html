@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MY LIFE JOURNEY GAME</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            display:flex;
+            justify-content: center;
+            align-items:center;
+            text-align:center;
+            height:100vh;
+            margin:0;
+            background-color:  rgb(172, 219, 102);
+        }
+
+        .box {
+            background: rgb(224, 219, 148);
+            padding: 30px;
+            width: 420px;
+            border-radius: 12px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: opacity 0.4s ease;
+            animation:fadeIn 0.4s ease;
+            margin-top: 100px;
+        }
+        button {
+            padding:10px 16px;
+            margin:6px;
+            border:none;
+            border-radius:6px;
+            background:#91c543;
+            color:white;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        button:hover{
+            background:#6aa62a;
+            transform:scale(1.05);
+        }
+
+        #options button{
+          display:block;
+          width:100%;
+        }
+        
+        .hide {
+            display: none;
+            
+        }
+
+        #result{
+            font-weight:bold;
+            margin-top:10px;
+        }
+    
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(10px);}
+            to{opacity:1; transform:translateY(0);}     
+    }
+    </style>
+</head>
+<body>
+
+<div id="start" class="box">
+    <h1>My Life Journey Game</h1>
+    <p>“Life is my adventure game. Each experience is a mission, each failure
+        is a lesson, and each success unlocks new levels. My goal is to gain wisdom, build meaningful 
+        relationships, and make a positive impact while enjoying the journey.”</p>
+    <p>Answer the questions. Each correct answer gives 1 point.</p>
+    <button onclick="startQuiz()">Start</button>
+    <p> original work: Jam Lingad</p>
+</div>
+
+<div id="quiz" class="box hide">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="result"></p>
+    <p>Score: <span id="score">0</span></p>
+    <p>Time Left: <span id="timer">5</span>s</p>
+</div>
+
+<div id="end" class="box hide">
+    <h2>Quiz Finished!</h2>
+    <p>Your final score is <span id="finalScore"></span></p>
+    <button onclick="restart()">Play Again</button>
+</div>
+
+<script>
+    var timeLeft= 5;
+    var timer;
+
+    var questions = [
+    {
+    q: "What is my dogs name",
+    a: ["Kimchii", "Menggay", "Ralph", "Carlo"],
+    correct: 0
+    },
+    {
+    q: "What is my Favorite Subject in Highschool?",
+    a: ["TLE", "Math", "Filipino", "AP"],
+    correct: 3
+    },
+    {    
+    q: "Which is my Favorite Restaurant?",
+    a: ["NorthPark", "UCC", "Gerrys", "Jollibee"],
+    correct: 3
+    },
+    {
+    q: "Which country did we visit last 2023?",
+    a: ["Korea", "Japan", "Malaysia","Singapore"],
+    correct:1    
+    },
+    {
+    q: "What is my favorite Chinese Food",
+    a: ["Dimsum", "Kutchay Dumpling","Wonton","Shanghai"],
+    correct:1
+    },
+    {
+    q: "Who is my favorite PPOP group",
+    a: ["SB19", "BINI","ALAMAT","VXON"],
+    correct:0
+    },   
+    {
+    q: "Who is my favorite Singer",
+    a: ["Pablo", "Stell","Josh","Ken"],
+    correct:0
+    },
+    { 
+    q: "What is my favorite Bible Verse",
+    a: ["Jeremiah 29:11", "Ephesians 8:28","Romans 8:28", "Peter 12:3"],
+    correct:2
+    }
+    ];
+
+    var current = 0;
+    var score = 0;
+     
+    function startQuiz() {
+    document.getElementById("start").classList.add("hide");
+    document.getElementById("quiz").classList.remove("hide");
+    showQuestion();
+    }
+
+    function showQuestion() {
+
+    
+    document.getElementById("result").innerHTML = "";
+
+var questionText = questions[current].q;
+document.getElementById("question").innerHTML = questionText;
+
+var optionsDiv = document.getElementById("options");
+optionsDiv.innerHTML = "";
+
+for (var i = 0; i < questions[current].a.length; i++) {
+var btn = document.createElement("button");
+btn.innerHTML = questions[current].a[i];
+btn.onclick = checkAnswer.bind(null, i);
+optionsDiv.appendChild(btn);
+}
+
+startTimer();
+}
+
+function startTimer(){
+
+timeLeft = 5;
+document.getElementById("timer").innerHTML = timeLeft;
+
+timer = setInterval(function(){
+
+timeLeft--;
+document.getElementById("timer").innerHTML = timeLeft;
+
+if(timeLeft <= 0){
+
+clearInterval(timer);
+
+document.getElementById("result").innerHTML = "Time's Up!";
+
+current++;
+
+if(current < questions.length){
+
+setTimeout(function(){
+showQuestion();
+},800);
+
+}else{
+endQuiz();
+}
+
+}
+
+},1000);
+
+}
+
+function checkAnswer(index){
+
+clearInterval(timer);
+
+if(index == questions[current].correct){
+
+score++;
+document.getElementById("result").innerHTML = "Correct!";
+
+}else{
+
+document.getElementById("result").innerHTML = "Wrong!";
+
+}
+
+document.getElementById("score").innerHTML = score;
+
+current++;
+
+if(current < questions.length){
+
+setTimeout(function(){
+showQuestion();
+},800);
+
+}else{
+
+endQuiz();
+
+}
+
+}
+
+function endQuiz(){
+
+document.getElementById("quiz").classList.add("hide");
+document.getElementById("end").classList.remove("hide");
+document.getElementById("finalScore").innerHTML = score;
+
+}
+
+function restart(){
+
+current = 0;
+score = 0;
+
+document.getElementById("score").innerHTML = 0;
+
+document.getElementById("end").classList.add("hide");
+document.getElementById("start").classList.remove("hide");
+
+}
+</script>
+</body>
+</html>
+  
